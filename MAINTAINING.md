@@ -54,6 +54,7 @@ Line differences, all compatible with the shared code:
 
 - From `11.x`, Eloquent `Builder` is generic, so package signatures carry `Builder<Model>` PHPDoc; `10.x` cannot, because its `Builder` is not generic.
 - On `12.x` and `13.x`, `Request::json()` returns an `InputBag`, so `InputResolver::body()` reads it without the `ParameterBag` check `10.x` and `11.x` need.
+- `InputResolver::routeParameters()` reads the route through `Request::getRouteResolver()`: Laravel 12 types `route()` as never null, so PHPStan rejects the null check that requests without a matched route need.
 - `10.x` has Boost 1 only, so its discovery test checks the guideline alone.
 
 ## Documentation

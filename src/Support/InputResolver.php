@@ -113,7 +113,9 @@ final class InputResolver
      */
     private function routeParameters(Request $request): array
     {
-        $route = $request->route();
+        // Read through the resolver: Laravel 12 types route() as never null, but it is
+        // null until a route matches, such as for a request built in a job or a test.
+        $route = ($request->getRouteResolver())();
 
         if (! $route instanceof Route || ! $route->hasParameters()) {
             return [];
