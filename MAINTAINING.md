@@ -44,17 +44,17 @@ The package has no configuration. The translation namespace `filterable`, its ke
 - The use case lives in `Actions\ApplyFiltersAction` (`handle()`), called by the `filter` scope; it is internal and needs no `pharaonic/laravel-architecture` dependency.
 - The internal services and the action are singletons: none keeps state, and each resolves the request, Gate, validator and translator through `Container::getInstance()` when it runs, so they are safe under Octane and queue workers.
 - PHPStan also analyses `tests/Fixtures/Models`, because the `Filterable` trait is only analysed inside a class that uses it.
-- `laravel/boost` `^1.0` is a development dependency for `tests/Feature/BoostDiscoveryTest.php`, which composes the guideline through Boost's `GuidelineComposer` in a fixture application. It skips below Boost 1.3 (lowest dependencies resolve Laravel 10.0); highest dependencies run it. Boost 2, which installs skills, needs Laravel 11, so the `filterable-development` skill ships unused on 10.x.
+- `laravel/boost` is a development dependency (`^1.0 || ^2.0` on 11.x and 12.x, `^2.0` on 13.x) for `tests/Feature/BoostDiscoveryTest.php`, which composes the guideline and the skill through Boost's own classes in a fixture application with a `composer.lock` (Boost 2 reads installed packages from it). The guideline test skips below Boost 1.3 and the skill test below Boost 2; highest dependencies run both. `SkillComposer` is resolved from the container because its constructor changed in Boost 2.5.
 
 ## Branch notes
 
 Fixes land on the oldest affected line (`10.x`) and are ported to every later line and `develop`.
 
-Opening `11.x` and later needs these line-specific changes, found by running this code with those lines' constraints:
+Line differences, all compatible with the shared code:
 
-- PHPStan: Eloquent `Builder` is generic from Laravel 11, so `Builder` parameters and returns need `Builder<Model>` PHPDoc (`missingType.generics`). On Laravel 13 `Request::json()` returns an `InputBag`, so the `ParameterBag` check in `InputResolver::body()` is always true there.
-- Boost 2 discovers third-party packages from the application's installed Composer packages (direct dependencies only), not from `composer.json` alone, so `BoostDiscoveryTest` needs a fixture with that install metadata and must also assert the `filterable-development` skill.
-- The tests otherwise pass unchanged on 11.x, 12.x and 13.x with lowest and highest dependencies.
+- From `11.x`, Eloquent `Builder` is generic, so package signatures carry `Builder<Model>` PHPDoc; `10.x` cannot, because its `Builder` is not generic.
+- On `13.x`, `Request::json()` returns an `InputBag`, so `InputResolver::body()` reads it without the `ParameterBag` check `10.x`–`12.x` need.
+- `10.x` has Boost 1 only, so its discovery test checks the guideline alone.
 
 ## Documentation
 
