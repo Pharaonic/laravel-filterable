@@ -1,0 +1,96 @@
+{
+  "name": "pharaonic/laravel-filterable",
+  "description": "Model-bound, source-aware Eloquent filtering for Laravel.",
+  "type": "library",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Moamen Eltouny (Raggi)",
+      "email": "raggigroup@gmail.com"
+    }
+  ],
+  "keywords": [
+    "laravel",
+    "filter",
+    "filterable",
+    "eloquent",
+    "query",
+    "request",
+    "search",
+    "sort",
+    "pharaonic"
+  ],
+  "homepage": "https://pharaonic.dev/packages/laravel/filterable",
+  "support": {
+    "docs": "https://pharaonic.dev/packages/laravel/filterable",
+    "issues": "https://github.com/Pharaonic/laravel-filterable/issues",
+    "source": "https://github.com/Pharaonic/laravel-filterable"
+  },
+  "require": {
+    "php": ">=8.1 <8.4",
+    "illuminate/container": "^10.0",
+    "illuminate/contracts": "^10.0",
+    "illuminate/database": "^10.0",
+    "illuminate/http": "^10.0",
+    "illuminate/macroable": "^10.0",
+    "illuminate/support": "^10.0",
+    "pharaonic/php-smart-enum": "~8.1.2 || ~8.2.1 || ~8.3.1"
+  },
+  "require-dev": {
+    "laravel/boost": "^1.0",
+    "laravel/pint": "^1.20",
+    "orchestra/testbench": "^8.0",
+    "pestphp/pest": "^1.23",
+    "phpstan/phpstan": "^2.1.1",
+    "phpunit/phpunit": "^9.6.33"
+  },
+  "autoload": {
+    "psr-4": {
+      "Pharaonic\\Laravel\\Filterable\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Pharaonic\\Laravel\\Filterable\\Tests\\": "tests/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "Pharaonic\\Laravel\\Filterable\\FilterableServiceProvider"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "@php vendor/bin/pest",
+    "analyse": "@php vendor/bin/phpstan analyse --memory-limit=1G",
+    "format": "@php vendor/bin/pint",
+    "format:check": "@php vendor/bin/pint --test",
+    "security": "@composer audit",
+    "check": [
+      "@composer validate --strict",
+      "@format:check",
+      "@analyse",
+      "@test",
+      "@security"
+    ]
+  },
+  "config": {
+    "allow-plugins": {
+      "pestphp/pest-plugin": true
+    },
+    "audit": {
+      "abandoned": "report"
+    },
+    "policy": {
+      "advisories": {
+        "block": false,
+        "ignore": {
+          "laravel/framework": "No fixed release within Laravel 10; the application chooses the framework release."
+        }
+      }
+    },
+    "sort-packages": true
+  },
+  "prefer-stable": true
+}
