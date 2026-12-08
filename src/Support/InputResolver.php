@@ -11,7 +11,6 @@ use Illuminate\Routing\Route;
 use Pharaonic\Laravel\Filterable\Data\ResolvedInput;
 use Pharaonic\Laravel\Filterable\Enums\Source;
 use Pharaonic\Laravel\Filterable\Exceptions\InvalidFilterException;
-use Symfony\Component\HttpFoundation\ParameterBag;
 
 /**
  * Finds a filter key in a request or an array, telling a missing key from a falsy value.
@@ -100,9 +99,7 @@ final class InputResolver
     private function body(Request $request): array
     {
         if ($request->isJson()) {
-            $json = $request->json();
-
-            return $json instanceof ParameterBag ? $json->all() : [];
+            return $request->json()->all();
         }
 
         // Laravel points the request bag at the query bag for some requests.
@@ -116,7 +113,9 @@ final class InputResolver
      */
     private function routeParameters(Request $request): array
     {
-        $route = $request->route();
+        // Read through the resolver: Laravel 12 types route() as never null, but it is
+        // null until a route matches, such as for a request built in a job or a test.
+        $route = ($request->getRouteResolver())();
 
         if (! $route instanceof Route || ! $route->hasParameters()) {
             return [];

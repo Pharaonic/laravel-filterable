@@ -40,7 +40,7 @@ The package has no configuration. The translation namespace `filterable`, its ke
 - Request field names never become SQL identifiers: search columns and sort names come from the filter class, and values stay bindings.
 - The `Body` source reads the JSON payload or the form body, and treats the body as empty when Laravel points the request bag at the query bag.
 - Only the `Illuminate\Contracts` validation factory, Gate and translator are used, so `illuminate/validation`, `illuminate/auth` and `illuminate/translation` are not required. `Illuminate\Routing\Route` is only checked with `instanceof`, so `illuminate/routing` is not required either.
-- `Symfony\Component\HttpKernel\Exception\HttpException` and `Symfony\Component\HttpFoundation\ParameterBag` come through `illuminate/http`, which requires both on every Laravel line; they are not declared separately so the Symfony range always follows the line's Laravel release.
+- `Symfony\Component\HttpKernel\Exception\HttpException` comes through `illuminate/http`, which requires it on every Laravel line (`10.x` and `11.x` also use `Symfony\Component\HttpFoundation\ParameterBag`); it is not declared separately so the Symfony range always follows the line's Laravel release.
 - The use case lives in `Actions\ApplyFiltersAction` (`handle()`), called by the `filter` scope; it is internal and needs no `pharaonic/laravel-architecture` dependency.
 - The internal services and the action are singletons: none keeps state, and each resolves the request, Gate, validator and translator through `Container::getInstance()` when it runs, so they are safe under Octane and queue workers.
 - PHPStan also analyses `tests/Fixtures/Models`, because the `Filterable` trait is only analysed inside a class that uses it.
@@ -53,7 +53,8 @@ Fixes land on the oldest affected line (`10.x`) and are ported to every later li
 Line differences, all compatible with the shared code:
 
 - From `11.x`, Eloquent `Builder` is generic, so package signatures carry `Builder<Model>` PHPDoc; `10.x` cannot, because its `Builder` is not generic.
-- On `13.x`, `Request::json()` returns an `InputBag`, so `InputResolver::body()` reads it without the `ParameterBag` check `10.x`–`12.x` need.
+- On `12.x` and `13.x`, `Request::json()` returns an `InputBag`, so `InputResolver::body()` reads it without the `ParameterBag` check `10.x` and `11.x` need.
+- `InputResolver::routeParameters()` reads the route through `Request::getRouteResolver()`: Laravel 12 types `route()` as never null, so PHPStan rejects the null check that requests without a matched route need.
 - `10.x` has Boost 1 only, so its discovery test checks the guideline alone.
 
 ## Documentation
