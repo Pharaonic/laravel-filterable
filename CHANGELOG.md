@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here.
 
-## 13.0.0 - Unreleased
+## 13.0.0 - 2026-12-08
 
 ### Compatibility
 
@@ -10,7 +10,7 @@ All notable changes to this project are documented here.
 - The same API and behavior as 12.0.0.
 - Laravel Boost 2 installs the package guideline and the `filterable-development` skill.
 
-## 12.0.0 - Unreleased
+## 12.0.0 - 2026-12-08
 
 ### Compatibility
 
@@ -18,7 +18,7 @@ All notable changes to this project are documented here.
 - The same API and behavior as 11.0.0.
 - Laravel Boost 1.3 or later installs the package guideline; Boost 2 also installs the `filterable-development` skill.
 
-## 11.0.0 - Unreleased
+## 11.0.0 - 2026-12-08
 
 ### Compatibility
 
@@ -26,7 +26,7 @@ All notable changes to this project are documented here.
 - The same API and behavior as 10.0.0.
 - Laravel Boost 1.3 or later installs the package guideline; Boost 2 also installs the `filterable-development` skill.
 
-## 10.0.0 - Unreleased
+## 10.0.0 - 2026-12-08
 
 ### Added
 
