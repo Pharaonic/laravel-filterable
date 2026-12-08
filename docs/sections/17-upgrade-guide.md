@@ -1,11 +1,11 @@
 ## Upgrade Guide
 
-### From 10.x
+### From 11.x
 
-11.x has the same API and behavior as 10.x. When your application moves to Laravel 11, require the matching line:
+12.x has the same API and behavior as 11.x. When your application moves to Laravel 12, require the matching line:
 
 ```bash
-composer require pharaonic/laravel-filterable:^11.0
+composer require pharaonic/laravel-filterable:^12.0
 ```
 
 No code changes are needed. Run `php artisan boost:update` afterwards if you use Laravel Boost, so your agent gets the package's latest guideline and skill.
