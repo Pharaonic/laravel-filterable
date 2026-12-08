@@ -6,6 +6,7 @@ namespace Pharaonic\Laravel\Filterable\Concerns;
 
 use Illuminate\Container\Container;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Pharaonic\Laravel\Filterable\Actions\ApplyFiltersAction;
 
@@ -17,8 +18,10 @@ trait Filterable
     /**
      * Apply every filter whose key is present in the input.
      *
+     * @param  Builder<Model>  $query
      * @param  Request|array<mixed>|null  $input  The current request when null.
      * @param  array<int, class-string>  $filters  Extra filter classes, run after the model's.
+     * @return Builder<Model>
      */
     public function scopeFilter(Builder $query, Request|array|null $input = null, array $filters = []): Builder
     {

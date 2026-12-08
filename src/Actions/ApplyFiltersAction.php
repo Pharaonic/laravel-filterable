@@ -34,7 +34,9 @@ final class ApplyFiltersAction
     ) {}
 
     /**
+     * @param  Builder<Model>  $query
      * @param  array<mixed>  $filters  Runtime filter classes, run after the model's.
+     * @return Builder<Model>
      *
      * @throws InvalidFilterException
      * @throws DuplicateFilterException
