@@ -26,6 +26,7 @@ final class FilterResolver
     ) {}
 
     /**
+     * @param  Builder<Model>  $query
      * @param  array<mixed>  $runtime  Filter classes passed to filter().
      * @return list<FilterDefinition>
      *
@@ -103,6 +104,7 @@ final class FilterResolver
 
     /**
      * @param  class-string<BaseFilter>  $class
+     * @param  Builder<Model>  $query
      */
     private function instantiate(string $class, Builder $query): BaseFilter
     {

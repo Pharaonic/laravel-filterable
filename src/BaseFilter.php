@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Pharaonic\Laravel\Filterable;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Traits\Macroable;
 
 /**
@@ -21,11 +22,15 @@ abstract class BaseFilter
 
     /**
      * The query being filtered.
+     *
+     * @var Builder<Model>
      */
     protected Builder $builder;
 
     /**
      * Bind the query being filtered. Called by the package before any filter runs.
+     *
+     * @param  Builder<Model>  $builder
      *
      * @internal
      */
