@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here.
 
+## 13.0.0 - Unreleased
+
+### Compatibility
+
+- Laravel 13.0+ on PHP 8.3, 8.4, 8.5 or 8.6.
+- The same API and behavior as 12.0.0.
+- Laravel Boost 2 installs the package guideline and the `filterable-development` skill.
+
 ## 12.0.0 - Unreleased
 
 ### Compatibility
